@@ -1,151 +1,15 @@
 <!doctype html>
-<html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#09090b">
-  <meta name="description" content="Central de links, sites e projetos do GitHub.">
-  <title>LobiLink | Central de Projetos</title>
-  <style>
-    :root{--bg:#0c0f11;--panel:#141819;--panel2:#191e20;--border:#293132;--text:#f3f7f4;--muted:#98a5a0;--lime:#c0f16e;--radius:20px;--shadow:0 18px 55px rgba(0,0,0,.17)}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.48}
-    button,input,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
-    .layout{max-width:1470px;margin:auto;display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
-    .sidebar{border-right:1px solid var(--border);padding:36px 23px;display:flex;flex-direction:column;gap:35px}
-    .brand{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:850;letter-spacing:-.5px}.brand-mark{width:42px;height:42px;border-radius:13px;background:var(--lime);display:grid;place-items:center;color:#142010;font-weight:950;font-size:19px}
-    .side-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#66766e;font-weight:800;padding-left:13px;margin-bottom:10px}
-    .nav{display:grid;gap:6px}.nav-button{appearance:none;border:0;background:none;color:var(--muted);padding:12px 13px;display:flex;align-items:center;gap:13px;border-radius:11px;text-align:left;font-size:14px;font-weight:650}
-    .nav-button svg{width:18px;height:18px;stroke-width:1.9}.nav-button.active{background:#232b24;color:var(--lime)}.nav-button:hover{background:#1c2422;color:var(--text)}
-    .sidebar-bottom{margin-top:auto;padding:16px;border:1px solid var(--border);border-radius:16px;background:#121717}.side-avatar{width:34px;height:34px;border-radius:10px;background:#2b3b2e;display:grid;place-items:center;color:var(--lime);font-weight:800}
-    .sidebar-bottom p{font-size:12px;color:var(--muted);margin:9px 0 12px;line-height:1.6}.side-link{font-size:12px;font-weight:800;color:var(--lime)}
-    .main{padding:30px clamp(22px,4.7vw,70px) 54px;min-width:0}
-    .topline{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:30px}
-    .breadcrumb{font-size:13px;color:var(--muted)}.breadcrumb span{color:#e8f1e9}.top-actions{display:flex;gap:9px;align-items:center}
-    .icon-btn{width:41px;height:41px;border:1px solid var(--border);background:var(--panel);color:#d7e6d9;border-radius:11px;display:grid;place-items:center}.icon-btn:hover{background:#263128}.icon-btn svg{width:18px}
-    .hero{background:linear-gradient(115deg,#1e2b25 0%,#18201d 45%,#1c2426 100%);border:1px solid #34453b;border-radius:25px;padding:clamp(26px,4.2vw,45px);position:relative;overflow:hidden}
-    .hero:before{content:"";position:absolute;width:310px;height:310px;border-radius:50%;background:radial-gradient(circle,rgba(192,241,110,.15),transparent 69%);right:-40px;top:-110px;pointer-events:none}
-    .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:850;letter-spacing:1.2px;text-transform:uppercase;color:var(--lime)}.eyebrow:before{content:"";width:7px;height:7px;background:var(--lime);border-radius:50%}
-    h1{font-size:clamp(30px,4.3vw,50px);letter-spacing:-2.3px;line-height:1.06;margin:19px 0 15px;max-width:660px;font-weight:850}h1 em{font-style:normal;color:var(--lime)}
-    .hero p{max-width:555px;font-size:14px;color:#b6c4bb;margin:0 0 23px;line-height:1.8}.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
-    .primary,.secondary{border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 17px;border-radius:11px;font-weight:800;font-size:13px;transition:.16s}
-    .primary{background:var(--lime);color:#1a2412}.primary:hover{background:#d5ff95;transform:translateY(-1px)}.secondary{background:rgba(255,255,255,.045);color:#e9f3e9;border-color:#425046}.secondary:hover{background:rgba(255,255,255,.10)}
-    .primary svg,.secondary svg{width:16px;height:16px}
-    .metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:21px 0 34px}.metric{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:18px 20px}.metric strong{font-size:29px;font-weight:850;letter-spacing:-1px;display:block;line-height:1.15}.metric span{font-size:12px;color:var(--muted);display:block;margin-top:6px}
-    .section-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:3px 0 17px}.section-head h2{font-size:22px;letter-spacing:-.8px;margin:0}.section-head p{font-size:12px;color:var(--muted);margin:3px 0 0}
-    .sync-state{font-size:11px;color:var(--muted);display:inline-flex;align-items:center;gap:8px}.sync-dot{width:7px;height:7px;background:#93c95b;border-radius:50%;flex-shrink:0}.sync-dot.error{background:#f0ae6e}
-    .toolbar{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;margin-bottom:22px}.tabs{display:flex;gap:5px;background:var(--panel);padding:5px;border-radius:12px;border:1px solid var(--border);flex-wrap:wrap}
-    .tab{padding:9px 13px;background:none;color:var(--muted);border:0;border-radius:8px;font-size:12px;font-weight:800;white-space:nowrap}.tab.active{background:#303a32;color:var(--lime)}.tab:hover:not(.active){color:#fff}
-    .search-wrap{min-width:200px;max-width:310px;flex:1;position:relative}.search-wrap svg{width:17px;position:absolute;top:12px;left:13px;color:var(--muted)}.search{height:43px;background:var(--panel);border:1px solid var(--border);border-radius:11px;color:#fff;width:100%;padding:0 12px 0 41px;font-size:13px}.search::placeholder{color:#788580}
-    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.project{position:relative;background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:21px;display:flex;flex-direction:column;gap:13px;min-width:0;transition:transform .16s,border-color .16s}.project:hover{border-color:#496344;transform:translateY(-2px)}
-    .card-top{display:flex;justify-content:space-between;gap:11px;align-items:flex-start}.app-icon{width:46px;height:46px;flex-shrink:0;display:grid;place-items:center;font-weight:850;border-radius:14px;font-size:16px;letter-spacing:-.8px}
-    .app-icon.green{background:#2e422c;color:#beee79}.app-icon.blue{background:#293649;color:#a2c4ff}.app-icon.gold{background:#3d3726;color:#f1d492}.app-icon.purple{background:#342e47;color:#d2b5ff}.app-icon.teal{background:#25423d;color:#89e2cf}.app-icon.gray{background:#343a3c;color:#cbd5d6}
-    .tag{font-size:10px;font-weight:800;color:#a6b4ad;border:1px solid #35413b;border-radius:50px;padding:5px 10px;white-space:nowrap}.tag.site{color:var(--lime);border-color:#47623e;background:#263527}
-    .project h3{font-size:16px;letter-spacing:-.4px;margin:0 0 5px;line-height:1.25}.project .desc{font-size:12px;color:var(--muted);margin:0;line-height:1.65;min-height:38px;overflow-wrap:anywhere}
-    .card-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto;padding-top:5px}.card-link{font-size:12px;font-weight:800;padding:9px 12px;border:1px solid #39443e;border-radius:9px;background:#202826;color:#e4f0e4;display:inline-flex;gap:7px;align-items:center}.card-link:hover{background:#313d35}.card-link.highlight{background:var(--lime);color:#182311;border-color:var(--lime)}.card-link.highlight:hover{background:#d4ff90}.card-link svg{width:14px;height:14px}
-    .text-button{border:0;background:transparent;padding:8px 2px;font-size:11px;color:#9db391;font-weight:800}.text-button:hover{color:var(--lime)}
-    .empty{grid-column:1/-1;min-height:205px;display:grid;place-content:center;text-align:center;border:1px dashed #39423f;border-radius:16px;color:var(--muted);padding:24px}.empty strong{color:#e5eee8;font-size:16px}.empty p{font-size:12px}
-    .custom-block{margin-top:32px;border-top:1px solid var(--border);padding-top:27px}.custom-actions{display:flex;flex-wrap:wrap;gap:9px}.tiny{padding:9px 12px;font-size:12px}
-    .help-strip{margin-top:30px;border:1px solid #2f4235;background:#161e19;border-radius:15px;padding:17px 20px;display:flex;justify-content:space-between;align-items:center;gap:13px}.help-strip h3{font-size:13px;margin:0 0 4px}.help-strip p{font-size:12px;color:var(--muted);margin:0;line-height:1.55}.help-strip a{white-space:nowrap;color:var(--lime);font-size:12px;font-weight:800}
-    footer{font-size:11px;color:#78867f;text-align:center;margin-top:45px}
-    dialog{background:#171e1b;color:var(--text);border:1px solid #455249;border-radius:22px;padding:0;max-width:min(440px,calc(100vw - 28px));width:100%;box-shadow:0 26px 95px rgba(0,0,0,.6)}
-    dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(5px)}.modal-head{display:flex;justify-content:space-between;align-items:center;padding:24px 25px 12px}.modal-head h2{font-size:20px;margin:0;letter-spacing:-.6px}
-    .modal-body{padding:0 25px 25px}.modal-body label{display:block;font-size:12px;color:#ced9cf;font-weight:700;margin-top:15px;margin-bottom:6px}
-    .modal-body input,.modal-body select{width:100%;height:43px;padding:0 12px;border-radius:10px;background:#0f1512;color:#eaf4e9;border:1px solid #39483e;font-size:13px}.modal-body input::placeholder{color:#728278}
-    .modal-note{font-size:11px;color:#9dac9f;line-height:1.65;margin:13px 0}.modal-actions{display:flex;gap:9px;justify-content:flex-end;margin-top:22px}
-    .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-    #toast{position:fixed;bottom:24px;right:24px;padding:12px 17px;border:1px solid #4c634a;background:#253527;color:#e7f5de;border-radius:11px;box-shadow:var(--shadow);font-size:12px;z-index:30;max-width:320px;opacity:0;pointer-events:none;transform:translateY(10px);transition:.2s}
-    #toast.show{opacity:1;transform:translateY(0)}
-    @media(max-width:1100px){.layout{grid-template-columns:190px 1fr}.sidebar{padding:27px 15px}.main{padding:27px 28px 44px}.grid{gap:12px}}
-    @media(max-width:760px){.layout{display:block}.sidebar{position:static;border-right:0;border-bottom:1px solid var(--border);padding:15px 18px;gap:11px}.brand{font-size:14px}.brand-mark{width:35px;height:35px;border-radius:10px}.side-label,.sidebar-bottom{display:none}.nav{display:flex;gap:4px;overflow:auto}.nav-button{padding:9px 12px;font-size:12px;white-space:nowrap}.nav-button svg{width:15px;height:15px}.main{padding:20px 17px 40px}.topline{margin-bottom:20px}.metrics{gap:8px;margin:14px 0 28px}.metric{padding:14px 12px}.metric strong{font-size:23px}.metric span{font-size:10px}.hero{padding:25px 23px}.hero p{font-size:12px}.hero h1{letter-spacing:-1.4px}.toolbar{flex-direction:column-reverse}.search-wrap{max-width:none;width:100%;flex:auto}.tabs{align-self:stretch;justify-content:space-between}.tab{padding:9px 10px}.grid{grid-template-columns:1fr}.help-strip{align-items:flex-start;flex-direction:column}.section-head h2{font-size:20px}.project{padding:19px}}
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
-  
-/* TEMA BRANCO UNIFICADO | 20 de outubro 2026 */
-:root{color-scheme:light;--bg:#fff;--panel:#fff;--panel2:#f5f8f3;--border:#e0e9de;--text:#1a271c;--muted:#62746a;--lime:#c0f16e;--shadow:0 15px 45px rgba(28,54,31,.075)}
-body{background:#fff;color:#1a271c}
-.sidebar{background:#fff;border-color:#e0e9de}
-.brand-mark,.primary{background:#c0f16e;color:#192914}
-.side-label,.breadcrumb,.metric span,.section-head p,.sync-state,footer{color:#637569}
-.sidebar-bottom,.metric,.project,.icon-btn,.search,.tabs{background:#fff;border-color:#e0e9de;color:#1a271c}
-.side-avatar,.app-icon.green,.app-icon.teal{background:#edf7e6;color:#37632c}
-.nav-button{color:#596d61}
-.nav-button:hover{background:#eef6eb;color:#1b2a1d}
-.nav-button.active,.tab.active{background:#eaf7de;color:#426c2b}
-.sidebar-bottom p{color:#637569}
-.sidebar-bottom p strong,.breadcrumb span{color:#1a271c!important}
-.side-link,.help-strip a,.text-button{color:#426c2b}
-.icon-btn{color:#35483a}
-.icon-btn:hover{background:#eff6ed}
-.hero{background:linear-gradient(115deg,#f2f9ed 0%,#fff 80%);border-color:#d9ebd0}
-.hero:before{background:radial-gradient(circle,rgba(168,220,93,.16),transparent 70%)}
-.eyebrow{color:#4e7e32}
-.eyebrow:before{background:#78aa4a}
-.hero h1{color:#17251b}
-.hero h1 em{color:#56862c}
-.hero p{color:#58695f}
-.secondary{background:#fff;border-color:#d5e2d2;color:#283b2c}
-.secondary:hover{background:#f1f7ee}
-.primary:hover{background:#dcffae}
-.metric strong,.project h3,.section-head h2{color:#17251b}
-.sync-dot{background:#74b84d}
-.tab{color:#6b7c70}
-.tab:hover:not(.active){color:#213423}
-.search{background:#fff;color:#1a271c}
-.search::placeholder{color:#84958b}
-.search-wrap svg{color:#748578}
-.project:hover{border-color:#b4d3a1}
-.app-icon.blue{background:#eaf1ff;color:#4466a0}
-.app-icon.gold{background:#fff5e3;color:#976c26}
-.app-icon.purple{background:#f0eafa;color:#7562a2}
-.app-icon.gray{background:#edf0ef;color:#56645a}
-.tag{color:#64766a;border-color:#e0e9de}
-.tag.site{color:#4d7737;background:#edf7e6;border-color:#cadfc1}
-.project .desc{color:#64766a}
-.card-link{background:#f7faf6;border-color:#dce7d9;color:#253829}
-.card-link:hover{background:#eef5ec}
-.card-link.highlight{background:#c0f16e;border-color:#a7da58;color:#192914}
-.card-link.highlight:hover{background:#ddffad}
-.destination{margin:-6px 0 0;font-size:11px;color:#567e4b;overflow-wrap:anywhere}
-.empty{border-color:#d9e7d6}
-.empty strong{color:#203322}
-.custom-block{border-color:#e2e9df}
-.help-strip{background:#f5faf1;border-color:#dcebd4}
-.help-strip h3{color:#243728}
-.help-strip p{color:#627369}
-dialog{background:#fff;color:#1a271c;border-color:#dce7d8;box-shadow:0 26px 85px rgba(38,61,36,.16)}
-.modal-body label{color:#283a2c}
-.modal-body input,.modal-body select{background:#fff;color:#1b2b1d;border-color:#ccdcca}
-.modal-body input::placeholder{color:#8b9a90}
-.modal-note{color:#617367}
-#toast{background:#edf8e5;color:#25492b;border-color:#cde4be;box-shadow:0 8px 32px rgba(40,72,37,.09)}
-
-  </style>
-<style id="flloro-group-identity">
-.flloro-signature{display:inline-flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:.3em;font-family:inherit;font-size:12px;font-weight:400;letter-spacing:.025em;line-height:1.5;color:inherit;opacity:.78;text-transform:none}
-.flloro-signature strong{font-family:inherit;font-size:inherit;font-weight:650;letter-spacing:0;text-transform:none;color:inherit}
-.flloro-endorsement{display:block;text-align:center;padding:12px 8px;margin-top:12px;border-top:1px solid currentColor;border-color:rgba(128,128,128,.2)}
-.flloro-signature.flloro-compact{display:flex;justify-content:flex-start;font-size:11px;margin-top:4px;letter-spacing:0}
-@media(max-width:480px){.flloro-signature{font-size:11px}.flloro-endorsement{margin-top:8px;padding:10px 4px}}
-</style>
-<style id="flloro-palette-2026">
-/* Flloro Group — identidade visual 2026-12 */
-:root{--flloro-bg:#09090b;--flloro-panel:#141416;--flloro-raised:#1e1b25;--flloro-line:#302a3b;--flloro-accent:#a855f7;--flloro-accent-light:#c084fc;--flloro-text:#f5f3fa;--flloro-muted:#aaa5b5}
-::selection{background:#7c3aed;color:#fff}
-.flloro-signature strong,.brand-signature strong{color:#c084fc!important}
-:focus-visible{outline-color:#a855f7}
-html{color-scheme:dark}html body{background:#09090b!important;color:#f5f3fa!important}body{accent-color:#a855f7}
-:root{--bg:#09090b;--panel:#141416;--panel2:#1e1b25;--border:#302a3b;--text:#f5f3fa;--muted:#aaa5b5;--lime:#c084fc}
-.sidebar,.sidebar-bottom,.metric,.project,.icon-btn,.search,.tabs,dialog,.help-strip{background:#141416!important;color:#f5f3fa!important;border-color:#302a3b!important}
-.hero{background:linear-gradient(120deg,#181321,#100d16 70%,#21132f)!important;border-color:#40354e!important;color:#f5f3fa!important}
-.brand-mark,.primary,.card-link.highlight{background:#7c3aed!important;color:#fff!important;border-color:#a855f7!important}
-.nav-button.active,.tab.active,.nav-button:hover,.card-link,.secondary,.app-icon.green,.app-icon.teal,.side-avatar{background:#1e1b25!important;color:#f5f3fa!important;border-color:#40354e!important}
-.nav-button.active,.tab.active,.eyebrow,.text-button,.hero em{color:#c084fc!important}
-.side-label,.breadcrumb,.metric span,.section-head p,.sync-state,footer,.sidebar-bottom p,.nav-button,.hero p{color:#aaa5b5!important}
-input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]),textarea,select{background:#1b1822!important;color:#f5f3fa!important;border-color:#40354e!important}input::placeholder,textarea::placeholder{color:#aaa5b5!important}
-.hero:before{background:radial-gradient(circle,#a855f733,transparent 70%)}.sidebar-bottom p strong,.breadcrumb span{color:#f5f3fa!important}.eyebrow:before{background:#a855f7!important}
-</style>
-</head>
-<body>
-  <svg xmlns="http://www.w3.org/2000/svg" class="sr-only" aria-hidden="true">
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09090b"><meta name="description" content="Flloro Group — acesse todos os aplicativos Lobi em um só lugar."><title>LobiLink | Flloro Group</title><style>
+:root{color-scheme:dark;--bg:#09090b;--panel:#141416;--text:#f5f3fa;--muted:#aaa5b5;--accent:#a855f7;--accent-light:#c084fc;--line:#302a3b;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#000;color:var(--text);min-height:100svh;padding:clamp(10px,2.6vw,30px)}a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}button,a,input,select,summary{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent-light);outline-offset:4px}button:disabled{opacity:.5;cursor:wait}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.sr-only{position:absolute;width:1px;height:1px;clip:rect(0,0,0,0);overflow:hidden;white-space:nowrap}[hidden]{display:none!important}
+.shell{width:min(100%,900px);margin:0 auto;background:var(--bg);border:1px solid #17141c;border-radius:20px;padding:clamp(14px,3vw,24px);box-shadow:0 22px 75px #0005}
+.brand-head{display:grid;justify-items:center;text-align:center;padding:7px 0 25px;border-bottom:1px solid var(--line);gap:3px}.brand-word{font-size:clamp(26px,4vw,34px);font-weight:800;letter-spacing:-1.5px;line-height:1.1}.brand-word b{color:var(--accent);font-weight:900}.brand-group{font-size:11px;letter-spacing:.38em;text-indent:.38em;font-weight:500;margin-top:2px}.brand-head p{font-size:13px;margin:4px 0 0;color:#e6e2ec}
+.app-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}.app-card{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:9px;text-align:center;min-height:112px;padding:14px 8px;background:var(--panel);border:1px solid transparent;border-radius:13px;transition:background .18s,border-color .18s,transform .18s,box-shadow .18s}.app-card:hover{background:#1c1724;border-color:#a855f766;transform:translateY(-2px);box-shadow:0 7px 24px #a855f71a}.app-card:active{transform:scale(.98)}.app-card>svg{width:24px;height:24px;color:var(--accent-light);stroke-width:1.9}.app-name{font-size:clamp(13px,2vw,16px);font-weight:650;line-height:1.3;overflow-wrap:anywhere}.app-name .suffix{color:var(--accent-light)}.app-hint{font-size:12px;color:#d1cbd9}.app-card .corner{position:absolute;right:10px;top:10px;width:13px;height:13px;opacity:0;color:var(--accent-light);transition:opacity .15s}.app-card:hover .corner,.app-card:focus-visible .corner{opacity:1}
+.extras{margin-top:22px}.extras h2{font-size:12px;color:var(--muted);font-weight:600;margin:0 0 10px}.extras .app-grid{margin-top:0}.footer{border-top:1px solid var(--line);margin-top:24px;text-align:center;padding-top:19px;font-size:12px;color:#e3dfea}.footer p{margin:0 0 9px}.management{margin:0 auto;text-align:left}.management>summary{list-style:none;cursor:pointer;color:var(--muted);font-size:12px;text-align:center;padding:5px 0;display:flex;justify-content:center;gap:5px;align-items:center}.management>summary::-webkit-details-marker{display:none}.management>summary svg{width:14px;height:14px}.management[open]>summary{color:var(--accent-light)}.manager{border-top:1px solid var(--line);margin-top:12px;padding-top:16px}.manager h2{font-size:14px;margin:17px 0 10px}.manage-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.manage-tools .search{flex:1 1 180px;min-width:0}.manage-list{display:grid;gap:7px}.manage-row{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:10px;padding:10px;background:#141416}.manage-row strong{flex:1;min-width:0;font-size:12px;overflow-wrap:anywhere}.manage-row .card-link,.text-button{font-size:11px;white-space:nowrap}.secondary,.primary,.card-link,.text-button,.icon-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid var(--line);border-radius:8px;background:#1e1b25;color:var(--text);padding:9px 11px;font-size:12px}.primary{background:#7c3aed;border-color:#7c3aed;color:white;font-weight:650}.primary:hover,.secondary:hover,.text-button:hover,.card-link:hover{border-color:var(--accent)}.card-link svg{width:12px;height:12px}.tiny{font-size:11px;padding:7px 9px}.sync-state{font-size:11px;color:var(--muted);margin:10px 0;display:flex;align-items:center;gap:6px}.sync-dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}.sync-dot.error{background:#fbbf24}.empty{padding:12px;color:var(--muted);font-size:12px}
+dialog{border:1px solid #40354e;background:#141416;color:var(--text);border-radius:15px;width:min(440px,calc(100% - 24px));padding:18px;box-shadow:0 15px 60px #0009}dialog::backdrop{background:#000a;backdrop-filter:blur(4px)}.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.modal-head h2{font-size:17px;margin:0}.modal-body{display:grid;gap:8px;margin-top:15px}.modal-body label{font-size:12px;color:var(--muted)}input,select{background:#1e1b25;color:var(--text);border:1px solid #40354e;padding:10px 12px;border-radius:8px;min-width:0;width:100%;font-size:13px}.modal-body #extraFields{display:grid;gap:8px}.modal-note{font-size:11px;color:var(--muted);line-height:1.5}.modal-actions{display:flex;justify-content:flex-end;gap:8px}#toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,12px);opacity:0;pointer-events:none;transition:.2s;background:#251a35;color:#fff;border:1px solid #a855f766;border-radius:10px;padding:12px 16px;z-index:9999;max-width:calc(100% - 30px);font-size:13px}#toast.show{opacity:1;transform:translate(-50%,0)}
+#sync-panel{position:static!important;max-width:100%!important;margin:12px 0 0;color:var(--text)!important;font:inherit!important}#sync-panel details{background:#141416!important;border-color:var(--line)!important;box-shadow:none!important;color:var(--text)!important}#sync-panel input{background:#1e1b25!important;color:var(--text)!important;border-color:#40354e!important}#sync-panel button{background:#281d38!important;color:var(--text)!important;border:1px solid #40354e!important}#sync-panel #sync-status{color:var(--muted)!important}#sync-panel summary{color:var(--muted)}
+@media(min-width:650px){.app-card{min-height:108px}.shell{max-width:820px}}@media(max-width:440px){.shell{border-radius:15px;padding:12px}.brand-head{padding-bottom:18px}.app-grid{gap:8px;margin-top:16px}.app-card{min-height:100px;gap:7px;padding:10px 5px}.app-card>svg{width:22px;height:22px}.app-hint{font-size:11px}.footer{margin-top:18px;padding-top:14px}.manage-row{flex-wrap:wrap}.manage-row strong{flex-basis:100%}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body><svg xmlns="http://www.w3.org/2000/svg" class="sr-only" aria-hidden="true">
     <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
     <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></symbol>
     <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/></symbol>
@@ -155,78 +19,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range])
     <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-5L4 8m0-5v5h5M4 13a8 8 0 0 0 14 5l2-2m0 5v-5h-5"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></symbol>
-  </svg>
-  <div class="layout">
-    <aside class="sidebar">
-      <a class="brand" href="./" aria-label="Página inicial dos meus links"><span class="brand-mark">L.</span><span>Lobi<span style="color:var(--lime)">Link</span></span></a>
-      <div>
-        <div class="side-label">Navegação</div>
-        <nav class="nav" id="sideNav">
-          <button class="nav-button active" data-filter="todos"><svg fill="none" stroke="currentColor" stroke-width="2"><use href="#i-grid"/></svg> Visão geral</button>
-          <button class="nav-button" data-filter="sites"><svg fill="none" stroke="currentColor" stroke-width="2"><use href="#i-globe"/></svg> Sites</button>
-          <button class="nav-button" data-filter="repos"><svg fill="none" stroke="currentColor" stroke-width="2"><use href="#i-code"/></svg> Repositórios</button>
-          <button class="nav-button" data-filter="extras"><svg fill="none" stroke="currentColor" stroke-width="2"><use href="#i-link"/></svg> Outros links</button>
-        </nav>
-      </div>
-      <div class="sidebar-bottom">
-        <div class="side-avatar">GH</div>
-        <p>Conectado aos repositórios <strong style="color:#e9f2e9">públicos</strong> de lohanrosha02-gif.</p>
-        <a class="side-link" href="https://github.com/lohanrosha02-gif" target="_blank" rel="noopener noreferrer">Ver perfil GitHub ↗</a>
-      </div>
-    </aside>
-    <main class="main">
-      <header class="topline">
-        <div class="breadcrumb">Meu espaço <span>/ Central de links</span></div>
-        <div class="top-actions">
-          <button class="icon-btn" id="syncBtn" title="Atualizar do GitHub" aria-label="Atualizar do GitHub"><svg fill="none" stroke="currentColor" stroke-width="2"><use href="#i-refresh"/></svg></button>
-          <a class="icon-btn" href="https://github.com/lohanrosha02-gif" title="Meu GitHub" aria-label="Abrir GitHub" target="_blank" rel="noopener noreferrer"><svg fill="none" stroke="currentColor" stroke-width="2"><use href="#i-code"/></svg></a>
-        </div>
-      </header>
-      <section class="hero">
-        <div class="eyebrow">Minha central digital</div>
-        <h1>Todos os meus links.<br><em>Um só lugar.</em></h1>
-        <p>Acesse meus sites, explore meus projetos no GitHub e guarde seus links favoritos em uma página simples e organizada.</p>
-        <div class="hero-actions">
-          <button class="primary" id="heroAdd"><svg fill="none" stroke="currentColor" stroke-width="2"><use href="#i-plus"/></svg> Adicionar link</button>
-          <a class="secondary" href="https://github.com/lohanrosha02-gif?tab=repositories" target="_blank" rel="noopener noreferrer"><svg fill="none" stroke="currentColor" stroke-width="2"><use href="#i-code"/></svg> Meu GitHub</a>
-        </div>
-      </section>
-      <section class="metrics" aria-label="Resumo">
-        <div class="metric"><strong id="repoCount">6</strong><span>Repositórios</span></div>
-        <div class="metric"><strong id="siteCount">—</strong><span>Sites vinculados</span></div>
-        <div class="metric"><strong id="extraCount">0</strong><span>Links extras</span></div>
-      </section>
-      <section id="projectSection" aria-label="Projetos">
-        <div class="section-head"><div><h2 id="sectionTitle">Seus projetos</h2><p id="sectionSub">Encontre tudo rapidamente</p></div><div class="sync-state" aria-live="polite"><span class="sync-dot" id="syncDot"></span><span id="syncText">Carregando GitHub...</span></div></div>
-        <div class="toolbar">
-          <div class="tabs" id="tabs">
-            <button class="tab active" data-filter="todos">Todos</button>
-            <button class="tab" data-filter="sites">Sites</button>
-            <button class="tab" data-filter="repos">Repositórios</button>
-            <button class="tab" data-filter="extras">Meus links</button>
-          </div>
-          <div class="search-wrap"><svg fill="none" stroke="currentColor" stroke-width="2"><use href="#i-search"/></svg><label class="sr-only" for="search">Pesquisar projetos</label><input class="search" id="search" placeholder="Buscar por nome ou assunto..." autocomplete="off"></div>
-        </div>
-        <div class="grid" id="projectGrid" aria-live="polite"></div>
-      </section>
-      <section class="custom-block" id="customSection">
-        <div class="section-head">
-          <div><h2>Meus links personalizados</h2><p>Salvos neste navegador; não exigem login.</p></div>
-          <button class="primary tiny" id="addBtn"><svg fill="none" stroke="currentColor" stroke-width="2"><use href="#i-plus"/></svg> Novo link</button>
-        </div>
-        <div class="grid" id="customGrid"></div>
-        <div class="custom-actions" style="margin-top:16px">
-          <button class="secondary tiny" id="exportBtn">Exportar meus links</button>
-          <button class="secondary tiny" id="importBtn">Importar backup</button>
-          <a class="secondary tiny" href="https://github.com/lohanrosha02-gif/links/edit/main/links.json" target="_blank" rel="noopener noreferrer">Editar links públicos ↗</a>
-          <input type="file" id="importFile" hidden accept=".json,application/json">
-        </div>
-      </section>
-      <div class="help-strip"><div><h3>Sincronização automática do GitHub</h3><p>Novos repositórios públicos entram na página sozinhos. O botão atualizar busca novidades na hora. Para compartilhar links adicionados entre dispositivos, edite o arquivo links.json no GitHub.</p></div><a href="https://github.com/lohanrosha02-gif/links" target="_blank" rel="noopener noreferrer">Gerenciar ↗</a></div>
-      <footer>Central de Links · Feito para reunir meus projetos · Atualização automática quando a página está aberta<div class="flloro-endorsement"><span class="flloro-signature">Uma marca <strong>Flloro Group</strong></span></div></footer>
-    </main>
-  </div>
-  <dialog id="linkDialog">
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></symbol><symbol id="i-study" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v6c3 3 9 3 12 0v-6M22 9v6"/></symbol><symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4V7Zm12 0v2m0 2v2m0 2v2"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M20 8V5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h15v-5M3 8h17a1 1 0 0 1 1 1v7h-5a3 3 0 1 1 0-6h5"/><path d="M16 13h.01"/></symbol><symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9 10h6m-6 4h6m-6 4h4"/></symbol><symbol id="i-fit" viewBox="0 0 24 24"><path d="M7 12h10M3 9v6m3-9v12m12-12v12m3-9v6"/></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="m5 10 2-5h10l2 5M3 10h18v8H3zM5 18v2m14-2v2M6 14h2m8 0h2"/></symbol><symbol id="i-cart" viewBox="0 0 24 24"><path d="M2 3h3l3 13h12l2-9H6"/><circle cx="9" cy="21" r="1"/><circle cx="19" cy="21" r="1"/></symbol></svg><main class="shell"><header class="brand-head"><div class="brand-word">flloro<b>.</b></div><div class="brand-group">GROUP</div><p>Uma marca. Infinitas possibilidades.</p></header><section class="app-grid" id="projectGrid" aria-label="Aplicativos Flloro Group"></section><noscript><div class="empty">Ative JavaScript para acessar a central. <a href="https://github.com/lohanrosha02-gif?tab=repositories">Ver projetos no GitHub</a></div></noscript><section class="extras" id="extrasSection" hidden><h2>Meus links</h2><div class="app-grid" id="extraGrid"></div></section><footer class="footer"><p>Flloro Group © 2026</p><details class="management"><summary><svg aria-hidden="true"><use href="#i-grid"/></svg> Gerenciar links</summary><div class="manager"><div class="manage-tools"><input class="search" id="search" type="search" aria-label="Buscar projeto" placeholder="Buscar projeto"><button class="primary" id="heroAdd" type="button">+ Novo link</button><button class="secondary" id="syncBtn" type="button" aria-label="Atualizar projetos"><svg aria-hidden="true"><use href="#i-refresh"/></svg> Atualizar</button></div><div class="sync-state" aria-live="polite"><span class="sync-dot" id="syncDot"></span><span id="syncText">Carregando...</span></div><h2>Projetos</h2><div class="manage-list" id="manageGrid"></div><h2>Links personalizados</h2><div class="manage-list" id="customGrid"></div><div class="manage-tools" style="margin-top:12px"><button class="secondary tiny" id="addBtn">Novo link</button><button class="secondary tiny" id="exportBtn">Exportar backup</button><button class="secondary tiny" id="importBtn">Importar backup</button><a class="secondary tiny" href="https://github.com/lohanrosha02-gif/links/edit/main/links.json" target="_blank" rel="noopener noreferrer">Links públicos ↗</a><input type="file" id="importFile" hidden accept=".json,application/json"></div><div id="cloudMount"></div></div></details></footer></main><dialog id="linkDialog">
     <div class="modal-head"><h2 id="dialogTitle">Adicionar um link</h2><button class="icon-btn" id="closeModal" aria-label="Fechar"><svg fill="none" stroke="currentColor" stroke-width="2"><use href="#i-close"/></svg></button></div>
     <form id="linkForm" class="modal-body">
       <input type="hidden" id="linkRepo" value="">
@@ -238,8 +31,8 @@ input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range])
     </form>
   </dialog>
   <div id="toast" role="status" aria-live="polite"></div>
-  <script>
-    "use strict";
+<script>
+"use strict";
     const USER="lohanrosha02-gif";
     const STORAGE="meus-links-v2-"+USER;
     const FALLBACK_NAMES=["lobi-lifestyle","lobi-admin","MeuEstudo","rifa-isaac","controle-gastos","links","treino","treino-v2","localive-van","drop"];
@@ -266,8 +59,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range])
     function el(tag,klass,txt){const x=document.createElement(tag);if(klass)x.className=klass;if(txt!==undefined)x.textContent=txt;return x}
     function appendLink(parent,label,url,klass){const valid=cleanUrl(url);if(!valid)return null;const a=el("a",klass||"card-link");a.textContent=label;a.href=valid;a.target="_blank";a.rel="noopener noreferrer";a.appendChild(svg("external"));parent.appendChild(a);return a}
     function notify(message){const t=$("#toast");t.textContent=message;t.classList.add("show");clearTimeout(notify.t);notify.t=setTimeout(()=>t.classList.remove("show"),3400)}
-    function siteFor(repo){const name=repo.name;const localSite=cleanUrl(local.sites[name]);if(localSite)return localSite;const livePages=cleanUrl(pagesUrls[name]);if(livePages)return livePages;const shared=cleanUrl(cloudSites[name]);if(shared)return shared;const homepage=cleanUrl(repo.homepage);if(homepage){try{const host=new URL(homepage).hostname;if(!["github.com","www.github.com","api.github.com"].includes(host))return homepage}catch(e){}}
-      return ""}
+    function siteFor(repo){const name=repo.name;const custom=cleanUrl(local.sites[name]);if(custom)return custom;const shared=cleanUrl(cloudSites[name]);if(shared)return shared;const live=cleanUrl(pagesUrls[name]);if(live)return live;const homepage=cleanUrl(repo.homepage);if(homepage){try{if(!["github.com","www.github.com","api.github.com"].includes(new URL(homepage).hostname))return homepage}catch(e){}}return FALLBACK_NAMES.includes(name)||repo.has_pages?"https://"+USER+".github.io/"+encodeURIComponent(name)+"/":""}
     function publicReposFallback(){return FALLBACK_NAMES.map(name=>({name:name,html_url:"https://github.com/"+USER+"/"+name,description:"",homepage:"",has_pages:false,stargazers_count:0}))}
     function filtered(text){return !query||String(text).toLocaleLowerCase("pt-BR").includes(query)}
     function badgeFor(i){return i==="outro"?"LINK":"SITE"}
@@ -280,19 +72,11 @@ input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range])
       if(item.local){const remove=el("button","text-button","Excluir");remove.type="button";remove.addEventListener("click",()=>{if(!confirm("Excluir este link deste navegador?"))return;local.links=local.links.filter(x=>x.id!==item.id);save();render();notify("Link excluído.");});foot.append(remove)}
       card.append(foot);return card}
     function allExtras(){const seen=new Set();return [...cloudLinks.map(x=>({...x,local:false})),...local.links.map(x=>({...x,local:true}))].filter(x=>{const valid=cleanUrl(x.url);if(!valid||seen.has(valid))return false;seen.add(valid);return true})}
-    function render(){
-      const extras=allExtras();const allRepoCount=repos.length;const siteCount=repos.filter(r=>siteFor(r)).length;$("#repoCount").textContent=String(allRepoCount);$("#siteCount").textContent=String(siteCount);$("#extraCount").textContent=String(extras.length);
-      document.querySelectorAll("[data-filter]").forEach(b=>{const on=b.dataset.filter===filter;b.classList.toggle("active",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
-      const titleMap={todos:"Seus projetos",sites:"Sites e aplicativos",repos:"Repositórios GitHub",extras:"Links adicionados"};$("#sectionTitle").textContent=titleMap[filter];
-      $("#sectionSub").textContent=filter==="sites"?"Sites vinculados aos projetos e seus links de site":filter==="repos"?"Repositórios públicos atualizados pelo GitHub":filter==="extras"?"Links externos que você adicionou":"Encontre tudo rapidamente";
-      const main=$("#projectGrid");main.replaceChildren();
-      const visibleRepos=repos.filter(r=>(filter==="todos"||filter==="repos"||(filter==="sites"&&!!siteFor(r)))&&filtered(r.name+" "+(r.description||"")+" "+(DETAILS[r.name]?.label||"")));
-      const visibleExtras=extras.filter(x=>(filter==="todos"||filter==="extras"||(filter==="sites"&&x.category==="site"))&&filtered(x.title+" "+x.description+" "+x.url));
-      visibleRepos.forEach((r,i)=>main.append(makeRepoCard(r,i)));visibleExtras.forEach(x=>{const c=makeExtraCard(x);if(c)main.append(c)});
-      if(!main.children.length){const e=el("div","empty");e.append(el("strong","","Nenhum resultado por aqui."),el("p","","Experimente outra busca ou adicione um novo link."));main.append(e)}
-      const personal=$("#customGrid");personal.replaceChildren();const allLocal=local.links.filter(x=>filtered(x.title+" "+x.description));allLocal.forEach(x=>{const card=makeExtraCard({...x,local:true});if(card)personal.append(card)});if(!allLocal.length){const box=el("div","empty");box.append(el("strong","","Seu espaço está livre."),el("p","","Clique em Novo link para guardar um endereço personalizado."));personal.append(box)}
-      $("#customSection").style.display=filter==="sites"||filter==="repos"?"none":"block";
-    }
+    const APP_ICONS={"lobi-lifestyle":"bag","lobi-admin":"grid","MeuEstudo":"study","rifa-isaac":"ticket","controle-gastos":"wallet","links":"link","treino":"clipboard","treino-v2":"fit","localive-van":"car","drop":"cart"};
+    function appCard(title,url,icon,hint="Acessar site"){const link=cleanUrl(url);if(!link)return null;const card=el("a","app-card");card.href=link;card.target="_blank";card.rel="noopener noreferrer";card.setAttribute("aria-label",title+" — "+hint);const glyph=svg(icon);glyph.setAttribute("aria-hidden","true");card.append(glyph);const name=el("span","app-name");if(/^lobi/i.test(title)){name.append(document.createTextNode("lobi"),el("span","suffix",title.slice(4)))}else name.textContent=title;card.append(name,el("span","app-hint",hint));const corner=svg("external");corner.classList.add("corner");corner.setAttribute("aria-hidden","true");card.append(corner);return card}
+    function orderedRepos(){const byName=new Map(repos.map(r=>[r.name,r]));return [...publicReposFallback().map(r=>byName.get(r.name)||r),...repos.filter(r=>!FALLBACK_NAMES.includes(r.name))]}
+    function manageRepo(repo){const title=DETAILS[repo.name]?.label||repo.name;const row=el("div","manage-row");row.append(el("strong","",title));appendLink(row,"GitHub",repo.html_url||"https://github.com/"+USER+"/"+repo.name,"card-link");const edit=el("button","text-button","Editar site");edit.type="button";edit.addEventListener("click",()=>openModal(repo.name,siteFor(repo)));row.append(edit);return row}
+    function render(){const projects=orderedRepos();const main=$("#projectGrid");main.replaceChildren();projects.forEach(r=>{const site=siteFor(r);const card=appCard(DETAILS[r.name]?.label||r.name,site||r.html_url||"https://github.com/"+USER+"/"+r.name,APP_ICONS[r.name]||"globe",site?"Acessar site":"Abrir GitHub");if(card)main.append(card)});const extras=allExtras();const grid=$("#extraGrid");grid.replaceChildren();const official=new Set(projects.map(r=>siteFor(r)).filter(Boolean));extras.forEach(x=>{if(official.has(cleanUrl(x.url)))return;const c=appCard(x.title, x.url,"link","Acessar link");if(c)grid.append(c)});$("#extrasSection").hidden=!grid.children.length;const manager=$("#manageGrid");manager.replaceChildren();projects.filter(r=>filtered(r.name+" "+(DETAILS[r.name]?.label||""))).forEach(r=>manager.append(manageRepo(r)));if(!manager.children.length)manager.append(el("div","empty","Nenhum projeto encontrado."));const personal=$("#customGrid");personal.replaceChildren();local.links.filter(x=>filtered(x.title+" "+(x.description||""))).forEach(item=>{const row=el("div","manage-row");row.append(el("strong","",item.title||"Link"));appendLink(row,"Abrir",item.url,"card-link");const remove=el("button","text-button","Excluir");remove.type="button";remove.addEventListener("click",()=>{if(!confirm("Excluir este link deste navegador?"))return;local.links=local.links.filter(x=>x.id!==item.id);save();render();notify("Link excluído.")});row.append(remove);personal.append(row)});if(!personal.children.length)personal.append(el("div","empty","Nenhum link personalizado."))}
     function openModal(repoName="",currentUrl=""){$("#linkForm").reset();$("#linkRepo").value=repoName;$("#dialogTitle").textContent=repoName?"Associar site ao repositório":"Adicionar um link";$("#linkName").value=repoName?DETAILS[repoName]?.label||repoName:"";$("#linkName").readOnly=!!repoName;$("#linkUrl").value=currentUrl;$("#extraFields").hidden=!!repoName;$("#modalNote").textContent=repoName?"O endereço ficará salvo neste navegador. Para torná-lo público, adicione o mesmo endereço na seção sites do arquivo links.json no GitHub.":"Este link ficará salvo neste navegador. Para disponibilizá-lo a todos, use Editar links públicos.";$("#linkDialog").showModal();$("#linkUrl").focus()}
     function closeModal(){$("#linkDialog").close()}
     function addLink(e){e.preventDefault();const url=cleanUrl($("#linkUrl").value);if(!url){notify("Insira um link válido começando com https://.");return}const repoName=$("#linkRepo").value;if(repoName){local.sites[repoName]=url;save();notify("Site associado neste navegador.");}else{const title=$("#linkName").value.trim();if(!title)return;local.links.unshift({id:String(Date.now())+"-"+Math.random().toString(36).slice(2,7),title:title,url:url,description:$("#linkDesc").value.trim(),category:$("#linkCategory").value});save();notify("Link adicionado!");}closeModal();render()}
@@ -306,7 +90,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range])
       // Executar no máximo uma vez por hora para preservar o limite público da API do GitHub.
       if(Date.now()-lastPagesLookup>60*60*1000){
         lastPagesLookup=Date.now();
-        const pagesToCheck=found.filter(r=>r.has_pages).slice(0,30);
+        const pagesToCheck=found.filter(r=>r.has_pages&&!FALLBACK_NAMES.includes(r.name)).slice(0,30);
         const checks=await Promise.allSettled(pagesToCheck.map(r=>getJson("https://api.github.com/repos/"+encodeURIComponent(USER)+"/"+encodeURIComponent(r.name)+"/pages")));
         checks.forEach((result,i)=>{
           if(result.status==="fulfilled"){
@@ -320,7 +104,6 @@ input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range])
       finally{loading=false;$("#syncBtn").disabled=false;render()}}
     function exportData(){const data={links:local.links,sites:local.sites};const file=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const href=URL.createObjectURL(file);const a=document.createElement("a");a.href=href;a.download="meus-links-backup.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),2500);notify("Backup exportado.")}
     function importData(e){const file=e.target.files?.[0];if(!file)return;file.text().then(t=>{const obj=JSON.parse(t);if(!obj||!Array.isArray(obj.links))throw Error("Formato inválido");const incoming=obj.links.slice(0,300).filter(x=>x&&cleanUrl(x.url)&&typeof x.title==="string").map(x=>({id:String(x.id||Date.now()+Math.random()),title:x.title.slice(0,72),url:cleanUrl(x.url),description:String(x.description||"").slice(0,160),category:x.category==="outro"?"outro":"site"}));const old=new Set(local.links.map(x=>x.url));incoming.forEach(x=>{if(!old.has(x.url)){local.links.push(x);old.add(x.url)}});if(obj.sites&&typeof obj.sites==="object")Object.entries(obj.sites).forEach(([k,v])=>{if(cleanUrl(v))local.sites[k]=cleanUrl(v)});save();render();notify("Backup importado.");}).catch(()=>notify("Arquivo inválido. Use um backup JSON exportado aqui.")).finally(()=>e.target.value="")}
-    document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;render();$("#projectSection").scrollIntoView({behavior:"smooth",block:"start"})}));
     $("#search").addEventListener("input",e=>{query=e.target.value.trim().toLocaleLowerCase("pt-BR");render()});
     ["#heroAdd","#addBtn"].forEach(id=>$(id).addEventListener("click",()=>openModal()));
     $("#syncBtn").addEventListener("click",sync);
@@ -333,11 +116,6 @@ input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range])
     repos=publicReposFallback();render();sync();
     setInterval(()=>{if(!document.hidden)sync()},5*60*1000);
     document.addEventListener("visibilitychange",()=>{if(!document.hidden&&cloudOk)sync()});
-  </script>
-
-  <!-- Sincronização opcional de dados privados em diferentes dispositivos -->
-  <script src="cloud-config.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="device-sync.js"></script>
-</body>
-</html>
+  
+</script>
+<script src="cloud-config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="device-sync.js?v=flloro-hub-2"></script></body></html>
