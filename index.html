@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Central de links, sites e projetos do GitHub.">
-  <title>Meus Links | Central de Projetos</title>
+  <title>LobiLink | Central de Projetos</title>
   <style>
     :root{--bg:#0c0f11;--panel:#141819;--panel2:#191e20;--border:#293132;--text:#f3f7f4;--muted:#98a5a0;--lime:#c0f16e;--radius:20px;--shadow:0 18px 55px rgba(0,0,0,.17)}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.48}
@@ -141,7 +141,7 @@ dialog{background:#fff;color:#1a271c;border-color:#dce7d8;box-shadow:0 26px 85px
   </svg>
   <div class="layout">
     <aside class="sidebar">
-      <a class="brand" href="./" aria-label="Página inicial dos meus links"><span class="brand-mark">L.</span><span>meus<span style="color:var(--lime)">links</span></span></a>
+      <a class="brand" href="./" aria-label="Página inicial dos meus links"><span class="brand-mark">L.</span><span>Lobi<span style="color:var(--lime)">Link</span></span></a>
       <div>
         <div class="side-label">Navegação</div>
         <nav class="nav" id="sideNav">
@@ -225,14 +225,18 @@ dialog{background:#fff;color:#1a271c;border-color:#dce7d8;box-shadow:0 26px 85px
     "use strict";
     const USER="lohanrosha02-gif";
     const STORAGE="meus-links-v2-"+USER;
-    const FALLBACK_NAMES=["lobi-lifestyle","lobi-admin","MeuEstudo","rifa-isaac","controle-gastos","links"];
+    const FALLBACK_NAMES=["lobi-lifestyle","lobi-admin","MeuEstudo","rifa-isaac","controle-gastos","links","treino","treino-v2","localive-van","drop"];
     const DETAILS={
-      "lobi-lifestyle":{label:"LOBI Lifestyle",description:"Loja e vitrine de roupas.",color:"green",icon:"LO"},
-      "lobi-admin":{label:"LOBI Admin",description:"Painel de administração da loja.",color:"gray",icon:"AD"},
-      "MeuEstudo":{label:"Meu Estudo",description:"Plataforma de estudos, teoria e questões.",color:"blue",icon:"ME"},
-      "rifa-isaac":{label:"Rifa Isaac",description:"Projeto da rifa Isaac.",color:"gold",icon:"RI"},
-      "controle-gastos":{label:"Controle de Gastos",description:"Organização e controle financeiro.",color:"teal",icon:"R$"},
-      "links":{label:"Central de Links",description:"Esta página de acesso aos meus projetos.",color:"purple",icon:"LK"}
+      "lobi-lifestyle":{label:"Lobi Lifestyle",description:"Loja e vitrine de roupas.",color:"green",icon:"LO"},
+      "lobi-admin":{label:"Lobi Lifestyle Admin",description:"Painel de administração da loja.",color:"gray",icon:"AD"},
+      "MeuEstudo":{label:"LobiStudy",description:"Plataforma de estudos, teoria e questões.",color:"blue",icon:"ME"},
+      "rifa-isaac":{label:"LobiRifa",description:"Projeto da rifa Isaac.",color:"gold",icon:"RI"},
+      "controle-gastos":{label:"LobiFinance",description:"Organização e controle financeiro.",color:"teal",icon:"R$"},
+      "links":{label:"LobiLink",description:"Esta página de acesso aos meus projetos.",color:"purple",icon:"LK"},
+      "treino":{label:"LobiFit Admin",description:"Painel de treinamento.",color:"purple",icon:"FA"},
+      "treino-v2":{label:"LobiFit",description:"Portal de treinamento.",color:"purple",icon:"LF"},
+      "localive-van":{label:"LobiDrive",description:"Mobilidade em tempo real.",color:"purple",icon:"LD"},
+      "drop":{label:"LobiMarket",description:"Loja e curadoria digital.",color:"green",icon:"LM"}
     };
     const $=s=>document.querySelector(s);
     let filter="todos", query="", repos=[],cloudLinks=[],cloudSites={},pagesUrls={},lastPagesLookup=0, loading=false, cloudOk=false;
