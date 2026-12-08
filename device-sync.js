@@ -201,7 +201,7 @@
     '<div id="sync-account" hidden><strong id="sync-user" style="overflow-wrap:anywhere"></strong><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button id="sync-now" style="padding:8px;background:#c0f16e;border:0;border-radius:8px;cursor:pointer">Atualizar</button><button id="sync-out" style="padding:8px;background:#edf2ea;border:0;border-radius:8px;cursor:pointer">Sair</button></div></div>'+
     '<div id="sync-choice" hidden><p style="margin:0 0 7px">Versões diferentes: escolha com cuidado.</p><button id="sync-use-cloud" style="padding:8px;margin:2px;border:1px solid #bacdad;border-radius:8px;background:white;cursor:pointer">Usar nuvem</button><button id="sync-use-device" style="padding:8px;margin:2px;border:0;border-radius:8px;background:#c0f16e;cursor:pointer">Enviar deste aparelho</button></div>'+
     '</div></details>';
-   document.body.appendChild(node);
+   (document.getElementById("cloudMount") || document.body).appendChild(node);
    el("sync-send").addEventListener("click",login);
    el("sync-email").addEventListener("keydown",e=>{if(e.key==="Enter")login();});
    el("sync-now").addEventListener("click",refresh);
