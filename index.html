@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09090b"><meta name="description" content="Flloro Group — acesse todos os aplicativos Lobi em um só lugar."><title>LobiLink | Flloro Group</title><style>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4f3ef"><meta name="description" content="Flloro Group — acesse todos os aplicativos Lobi em um só lugar."><title>LobiLink | Flloro Group</title><style>
 :root{color-scheme:dark;--bg:#09090b;--panel:#141416;--text:#f5f3fa;--muted:#aaa5b5;--accent:#a855f7;--accent-light:#c084fc;--line:#302a3b;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 *{box-sizing:border-box}body{margin:0;background:#000;color:var(--text);min-height:100svh;padding:clamp(10px,2.6vw,30px)}a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}button,a,input,select,summary{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent-light);outline-offset:4px}button:disabled{opacity:.5;cursor:wait}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.sr-only{position:absolute;width:1px;height:1px;clip:rect(0,0,0,0);overflow:hidden;white-space:nowrap}[hidden]{display:none!important}
 .shell{width:min(100%,900px);margin:0 auto;background:var(--bg);border:1px solid #17141c;border-radius:20px;padding:clamp(14px,3vw,24px);box-shadow:0 22px 75px #0005}
@@ -30,6 +30,42 @@ html[data-theme="light"] .flloro-footer-word strong,body[data-theme="light"] .fl
 .flloro-horizontal .flloro-rights{display:block;font:400 12px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif!important;color:#a1a1aa!important;text-align:left;letter-spacing:0;text-transform:none}
 @media(max-width:480px){.flloro-footer.flloro-horizontal{gap:12px!important;padding:24px 10px!important}.flloro-horizontal .flloro-footer-word{font-size:20px!important}.flloro-horizontal .flloro-footer-mark{width:30px;height:4px}.flloro-horizontal .flloro-rights{font-size:10px!important}}
 @media(max-width:300px){.flloro-footer.flloro-horizontal{flex-wrap:wrap!important}.flloro-horizontal .flloro-separator{display:none}}
+</style>
+<style id="lobilink-offwhite-2026">
+:root{color-scheme:light;--bg:#f8f7f4;--panel:#fff;--text:#202027;--muted:#686773;--accent:#c000ff;--accent-light:#8200b5;--line:#e6e3e0}
+body{background:#f4f3ef;color:var(--text)}
+.shell{background:var(--bg);border:1px solid #e5e2dd;box-shadow:0 16px 48px #25202b09}
+.brand-head p{color:#686773}
+.brand-word b{color:#c000ff}
+.app-card{background:#fff;border-color:#e7e4e1;box-shadow:0 2px 5px #28202e04}
+.app-card:hover{background:#fcf6ff;border-color:#c000ff55;box-shadow:0 7px 20px #8200b512}
+.app-card>svg,.app-name .suffix,.app-card .corner{color:#8200b5}
+.app-hint{color:#686773}
+.app-card--directory{background:#efeeeb;border-color:#dedcd8;color:#5d5d66}
+.app-card--directory .app-name .suffix,.app-card--directory>svg,.app-card--directory .corner{color:#5d5d66}
+.app-card--directory:hover{background:#e8e6e2;border-color:#d3d0cc;box-shadow:none}
+.app-card--directory:focus-visible{outline-color:#65636e}
+.footer{color:#686773}
+.manage-row,dialog{background:#fff;border-color:var(--line)}
+dialog{box-shadow:0 18px 60px #30243826}
+dialog::backdrop{background:#29243355}
+.secondary,.card-link,.text-button,.icon-btn{background:#f4f2f5;color:var(--text);border-color:#e3dfe7}
+.primary{background:#8700ba;border-color:#8700ba;color:#fff}
+.primary:hover{background:#72009d;border-color:#72009d}
+input,select{background:#fff;border-color:#dedbe3;color:var(--text)}
+input::placeholder{color:#777481}
+#toast{background:#fff;color:var(--text);border-color:#d7b2e8;box-shadow:0 8px 25px #30243815}
+#sync-panel details{background:#fff!important;border-color:var(--line)!important;color:var(--text)!important}
+#sync-panel input{background:#fff!important;border-color:#dedbe3!important;color:var(--text)!important}
+#sync-panel button{background:#f3eef6!important;border-color:#e3dfe7!important;color:var(--text)!important}
+#sync-panel summary,#sync-panel #sync-status{color:var(--muted)!important}
+.flloro-footer.flloro-horizontal{background:transparent!important;color:#686773!important}
+.flloro-horizontal .flloro-footer-word{color:#686773!important}
+.flloro-horizontal .flloro-footer-word strong{color:#25242a!important}
+.flloro-horizontal .flloro-footer-mark{background:#c000ff;box-shadow:none}
+.flloro-horizontal .flloro-separator{background:#c000ff66}
+.flloro-horizontal .flloro-rights{color:#686773!important}
+::selection{background:#edccfc;color:#30123f}
 </style>
 </head><body><svg xmlns="http://www.w3.org/2000/svg" class="sr-only" aria-hidden="true">
     <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
