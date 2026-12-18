@@ -124,7 +124,8 @@ await veil.animate([{clipPath:circle(0)},{clipPath:circle(radius)}],{duration:52
 }catch(e){if(vt){try{vt.skipTransition();await vt.finished}catch{}}apply(next,true)}
 finally{if(anim)anim.cancel();if(veil)veil.remove();root.classList.remove('flloro-theme-reveal','flloro-soft-edge');root.style.removeProperty('--flloro-wave-x');root.style.removeProperty('--flloro-wave-y');b.classList.remove('theme-changing');if(!reduced()){void b.offsetWidth;b.classList.add('theme-changing');setTimeout(()=>b.classList.remove('theme-changing'),650)}busy=false}}
 apply(theme,false);document.addEventListener('DOMContentLoaded',()=>{apply(theme,false);const b=document.getElementById('flloroThemeSwitch');if(b)b.addEventListener('click',()=>reveal(b))});})();
-</script></head><body><svg xmlns="http://www.w3.org/2000/svg" class="sr-only" aria-hidden="true">
+</script><style id="flloro-footer-bottom">body>main.shell{min-height:calc(100svh - 2 * clamp(10px,2.6vw,30px));box-sizing:border-box;display:flex;flex-direction:column}main.shell>footer.footer{margin-top:auto}</style>
+</head><body><svg xmlns="http://www.w3.org/2000/svg" class="sr-only" aria-hidden="true">
     <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
     <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></symbol>
     <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/></symbol>
