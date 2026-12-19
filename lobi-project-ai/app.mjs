@@ -1,7 +1,7 @@
-import {APP_NAME,MODELS,loadState,saveState,newChat,addMemory,memoryCandidate,buildMessages} from './core.mjs';
+import {APP_NAME,MODELS,loadState,saveState,newChat,addMemory,memoryCandidate,buildMessages} from './core.mjs?v=20261219m1';
 import {createLocalEngine,streamAnswer} from './engine.mjs';
 import {LLAMA_FILES,LLAMA_REPO} from './llama.mjs';
-import {mountTools} from './multimodal.mjs';
+import {mountTools} from './multimodal.mjs?v=20261219m1';
 const $=id=>document.getElementById(id);
 let storage; try{storage=window.localStorage;}catch{storage={getItem(){return null},setItem(){throw Error('Armazenamento indisponível')}}}
 let state=loadState(storage);

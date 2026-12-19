@@ -111,7 +111,7 @@ export function mountTools({beforeRun=async()=>{},useChat=()=>{}}={}){
   }
   function analyze(file,question,token){
     return new Promise((resolve,reject)=>{
-      if(!visionWorker)visionWorker=new Worker(new URL('./vision-worker.mjs',import.meta.url),{type:'module'});
+      if(!visionWorker)visionWorker=new Worker(new URL('./vision-worker.mjs?v=20261219m1',import.meta.url),{type:'module'});
       const worker=visionWorker;
       worker.onmessage=({data})=>{
         if(token!==run)return;
