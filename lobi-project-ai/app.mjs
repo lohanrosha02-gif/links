@@ -1,6 +1,7 @@
 import {APP_NAME,MODELS,loadState,saveState,newChat,addMemory,memoryCandidate,buildMessages} from './core.mjs';
 import {createLocalEngine,streamAnswer} from './engine.mjs';
 import {LLAMA_FILES,LLAMA_REPO} from './llama.mjs';
+import {mountTools} from './multimodal.mjs';
 const $=id=>document.getElementById(id);
 let storage; try{storage=window.localStorage;}catch{storage={getItem(){return null},setItem(){throw Error('Armazenamento indisponível')}}}
 let state=loadState(storage);
@@ -265,3 +266,10 @@ $('exportData').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],
 render();
 // Save the one-time model migration without removing chat history.
 persist();
+
+
+// Tools stay separate from inference to avoid keeping multiple large models in memory.
+mountTools({
+  async beforeRun(mode){if(loading||generating)throw Error('Aguarde a conversa atual terminar antes de utilizar esta ferramenta.');if(mode==='vision'||mode==='local-image')await unload();},
+  useChat(context){const field=$('message');field.value=('Analise as informações abaixo e ajude-me a entender os resultados.\n\n'+context).slice(0,1800);field.focus();notice('Resultado incluído no campo de mensagem. Edite ou envie para conversar com o Llama.');}
+});

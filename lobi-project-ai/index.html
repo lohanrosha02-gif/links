@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-theme="dark">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Lobi Project Ai: assistente local da Flloro Group, com memória e modelos abertos.">
+<meta name="description" content="Lobi Project Ai: assistente multimodal da Flloro Group, com chat, visão, geração de imagens e pesquisa na internet.">
 <title>Lobi Project Ai • Flloro Group</title><link rel="icon" href="./logo-dark.svg"><link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -24,7 +24,7 @@
       <section class="welcome" id="welcome">
         <img class="hero-logo" src="./logo-dark.svg" alt="">
         <h1 id="welcomeTitle">Como posso ajudar?</h1>
-        <p class="welcome-sub">Um espaço para conversar, criar e aprender.</p>
+        <p class="welcome-sub">Converse, analise imagens, crie e pesquise na internet.</p>
         <div class="activation" id="activation">
           <div class="activation-copy"><h2>Ative a inteligência artificial</h2><p id="activationDesc">Llama 3.2 3B Abliterated · Q3. O primeiro acesso baixa cerca de 1,69 GB de pesos. A IA roda no seu dispositivo, sem chave nem cobrança por mensagem.</p></div>
           <button id="activateButton" class="button primary">Ativar IA</button>
@@ -40,6 +40,11 @@
     </div>
     <section id="engineProgress" class="engine-progress" hidden aria-live="polite"><div class="progress-header"><strong id="progressTitle">Carregando o modelo</strong><span id="progressPercent">0%</span></div><progress id="progressBar" max="100" value="0"></progress><p id="progressText">Preparando…</p></section>
     <div class="composer-wrap">
+      <nav class="tool-strip" aria-label="Ferramentas da IA">
+        <button type="button" class="tool-chip" data-open-tool="vision"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m5 19 5-6 3 3 3-5 4 8"/></svg><span>Analisar imagem</span></button>
+        <button type="button" class="tool-chip" data-open-tool="image"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2Z"/><path d="M19 3v4m-2-2h4"/></svg><span>Criar imagem</span></button>
+        <button type="button" class="tool-chip" data-open-tool="web"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18m0-18c5 5 5 13 0 18"/></svg><span>Pesquisar na web</span></button>
+      </nav>
       <div id="feedback" class="feedback" role="status" hidden></div>
       <form id="composer" class="composer"><label class="sr-only" for="message">Mensagem para Lobi Project Ai</label><textarea id="message" rows="2" maxlength="1800" placeholder="Digite sua mensagem..." autocomplete="off"></textarea>
         <div class="composer-bottom"><div class="composer-info"><span class="tiny-mark">✦</span><span id="composerInfo">Llama 3.2 3B · Q3 · Memória ativa</span></div><div class="composer-actions"><button class="button secondary" type="button" id="retry" hidden>Gerar resposta</button><button class="button primary send" id="send" type="submit" aria-label="Enviar mensagem"><svg viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button><button class="button primary send" id="stop" type="button" aria-label="Parar resposta" title="Parar resposta" hidden><span class="stop-square"></span></button></div></div>
@@ -57,7 +62,7 @@
     <div class="field"><label for="mission">Objetivo ou estilo de resposta</label><textarea id="mission" maxlength="1000" rows="3" placeholder="Ex.: me ajude com estudos e projetos de software."></textarea></div>
     <div class="field"><label for="modelSelect">Modelo de IA</label><select id="modelSelect"><option value="llamaCompact">Llama 3.2 3B Abliterated · Q3 (padrão)</option><option value="llama">Llama 3.2 3B Abliterated · Q4 (mais precisão)</option><option value="standard">Qwen 2.5 · 1.5B (alternativo)</option><option value="lite">Qwen 2.5 · 0.5B (mais leve)</option><option value="cpu">Qwen 2.5 · CPU (0.5B)</option></select><p class="field-help" id="modelDescription"></p></div>
     <div class="field" id="localModelOptions"><label for="modelFile">Arquivo GGUF local (opcional)</label><p class="field-help">Se o navegador não conseguir armazenar o modelo, <a id="modelDownload" target="_blank" rel="noopener noreferrer">baixe os pesos exatos</a> e selecione o arquivo. Ele será usado nesta sessão.</p><input type="file" id="modelFile" accept=".gguf"><p class="field-help" id="fileHint"></p></div>
-    <div class="info-panel"><strong>Modelo gratuito e local</strong><p>O Llama roda no próprio dispositivo com Wllama, usando WebGPU quando disponível ou o processador. Reserve vários GB de memória livre e espaço em disco. O primeiro download exige conexão. Não faz buscas na web nem envia suas conversas a uma API de IA.</p></div>
+    <div class="info-panel"><strong>Modelo gratuito e local</strong><p>O Llama roda no próprio dispositivo com Wllama, usando WebGPU quando disponível ou o processador. Reserve vários GB de memória livre e espaço em disco. O primeiro download exige conexão. O chat de texto não envia conversas a uma API de IA. As ferramentas de pesquisa e geração online conectam-se a serviços externos apenas quando utilizadas.</p></div>
     <button type="button" class="button secondary wide" id="unloadModel">Desativar modelo da sessão</button>
     <div class="dialog-actions"><button class="button secondary" type="button" data-close="settingsDialog">Cancelar</button><button class="button primary" type="submit" value="save">Salvar</button></div>
   </form>
@@ -72,6 +77,38 @@
   <div class="memory-list-header"><strong>Memórias salvas</strong><span id="memoryTotal"></span></div><div id="memoryList" class="memory-list"></div>
   <div class="dialog-actions memory-actions"><button class="button secondary" type="button" id="exportData">Exportar dados</button><button class="button danger" type="button" id="clearMemories">Apagar memórias</button></div>
 </dialog>
+<dialog class="dialog tools-dialog" id="toolsDialog">
+  <div class="dialog-heading"><div><h2 id="toolTitle">Ferramentas da IA</h2><p id="toolDesc"></p></div><button type="button" class="icon-btn" id="toolClose" aria-label="Fechar ferramentas">×</button></div>
+  <div class="tool-tabs" role="tablist" aria-label="Ferramentas">
+    <button type="button" data-tool-tab="vision" role="tab" aria-selected="true">Analisar</button>
+    <button type="button" data-tool-tab="image" role="tab" aria-selected="false">Criar imagem</button>
+    <button type="button" data-tool-tab="web" role="tab" aria-selected="false">Internet</button>
+  </div>
+  <section class="tool-panel" data-tool-panel="vision">
+    <div class="field"><label for="visionFile">Selecionar imagem</label><input class="tool-input" type="file" id="visionFile" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp"><p class="field-help">Até 20 MB. A imagem não é enviada a um serviço de IA.</p></div>
+    <img id="visionPreview" class="vision-preview" alt="Prévia da imagem selecionada" hidden>
+    <div class="field"><label for="visionQuestion">O que você quer saber sobre a imagem?</label><textarea class="tool-input" id="visionQuestion" rows="3" maxlength="800" placeholder="Ex.: Descreva a imagem, leia o texto ou identifique o que está visível."></textarea></div>
+    <p class="field-help">SmolVLM 256M • primeiro uso baixa aproximadamente 260 MB. Pode errar textos pequenos e detalhes.</p>
+  </section>
+  <section class="tool-panel" data-tool-panel="image" hidden>
+    <div class="field"><label for="imagePrompt">Descrição da imagem</label><textarea class="tool-input" id="imagePrompt" rows="4" maxlength="1000" placeholder="Ex.: Paisagem de montanhas ao amanhecer, fotografia realista."></textarea></div>
+    <div class="tool-columns">
+      <div class="field"><label for="imageEngine">Motor</label><select class="tool-input" id="imageEngine"><option value="online">Online • Sana</option><option value="local">Local • Bonsai Image</option></select></div>
+      <div class="field"><label for="imageFormat">Formato</label><select class="tool-input" id="imageFormat"><option value="square">Quadrado</option><option value="portrait">Retrato</option><option value="landscape">Paisagem</option></select></div>
+    </div>
+    <p id="imageModeHint" class="field-help"></p>
+  </section>
+  <section class="tool-panel" data-tool-panel="web" hidden>
+    <div class="field"><label for="webEngine">Fonte de pesquisa</label><select class="tool-input" id="webEngine"><option value="wiki">Wikipédia • gratuita</option><option value="url">Ler uma página pública</option><option value="general">Web geral • chave Jina</option></select><p class="field-help" id="webHint"></p></div>
+    <div class="field" id="jinaKeyRow" hidden><label for="jinaKey">Chave Jina (somente nesta sessão)</label><input class="tool-input" type="password" autocomplete="off" id="jinaKey" placeholder="Sua chave de API"><p class="field-help"><a href="https://jina.ai/reader/" target="_blank" rel="noopener noreferrer">Obter uma chave Jina</a></p></div>
+    <div class="field"><label for="webQuery">Termo de pesquisa ou endereço</label><textarea class="tool-input" id="webQuery" rows="2" maxlength="500" placeholder="O que você deseja pesquisar?"></textarea></div>
+  </section>
+  <div class="tool-actions"><button type="button" class="button primary" id="toolSubmit">Analisar imagem</button><button type="button" class="button secondary" id="toolCancel" hidden>Interromper</button></div>
+  <p id="toolStatus" class="tool-status" role="status" aria-live="polite"></p>
+  <section id="toolResult" class="tool-result" aria-live="polite" hidden></section>
+  <button type="button" class="button secondary wide" id="toolChat" hidden>Usar o resultado no chat</button>
+</dialog>
 <script type="module" src="./app.mjs"></script>
 </body>
 </html>
+

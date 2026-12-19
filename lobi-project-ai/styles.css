@@ -13,3 +13,31 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{
 @media(max-width:380px){.suggestions{grid-template-columns:1fr}.topbar{padding:0 9px}.model-label{font-size:11px}.chat-title{font-size:14px}.composer-info{max-width:97px}.dialog{padding:18px}.dialog-actions .button{font-size:13px}.memory-item{padding:8px}}
 @media(max-height:620px){.welcome{padding-top:20px;padding-bottom:20px}.hero-logo{width:44px;height:44px}.welcome-sub{margin-bottom:16px}.suggestion{min-height:68px}.activation{margin-bottom:12px}.sidebar{gap:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+/* Ferramentas multimodais */
+[hidden]{display:none!important}
+.tool-strip{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 8px;align-items:center}
+.tool-chip{display:inline-flex;align-items:center;gap:6px;border-radius:9px;padding:7px 10px;min-height:34px;background:var(--surface);border:1px solid var(--border);color:var(--muted);font-size:12px;font-weight:650;white-space:nowrap}
+.tool-chip:hover{color:var(--accentText);border-color:var(--accent);background:var(--accentBg)}
+.tool-chip svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tools-dialog{width:min(100% - 26px,660px);max-height:calc(100dvh - 26px);overflow:auto}
+.tool-tabs{display:flex;padding:4px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);gap:3px;margin:12px 0 16px}
+.tool-tabs button{min-height:36px;flex:1;border:0;border-radius:7px;background:transparent;color:var(--muted);font-size:13px;font-weight:650;padding:6px 5px}
+.tool-tabs button[aria-selected=true]{background:var(--surface);box-shadow:0 1px 3px var(--shadow);color:var(--accentText)}
+.tool-panel .field{margin-bottom:12px}.tool-columns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tool-status{font-size:13px;min-height:20px;color:var(--muted);margin:9px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}.tool-error{color:var(--error)}
+.tool-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tool-actions #toolSubmit{flex:1}
+.vision-preview{max-height:210px;max-width:100%;display:block;object-fit:contain;border-radius:10px;border:1px solid var(--border);margin:0 auto 12px}
+.tool-result{border:1px solid var(--border);border-radius:12px;padding:12px;background:var(--surface2);display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.tool-result-label{font-size:12px;font-weight:650;color:var(--accentText);margin:0}
+.tool-response{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.65}
+.generated-image{display:block;max-width:100%;max-height:400px;object-fit:contain;align-self:center;border-radius:8px;background:var(--surface)}
+.tool-result .button{text-decoration:none;align-self:flex-start}
+.source-result{padding:10px;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow-wrap:anywhere}
+.source-title{color:var(--accentText);font-size:15px;font-weight:650;text-decoration:underline}
+.source-url{font-size:12px;color:var(--muted);margin:4px 0}
+.source-snippet{font-size:14px;margin:6px 0 0;white-space:pre-wrap;line-height:1.55}
+.tool-panel .field-help a{color:var(--accentText)}
+@media(max-width:520px){.tool-strip{gap:4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tool-chip{flex:1;justify-content:center;font-size:11px;padding:7px 6px}.tool-chip svg{width:13px;height:13px}.tools-dialog{padding:16px}.tool-columns{gap:8px}.tool-tabs button{font-size:12px}}
+@media(max-width:340px){.tool-chip span{font-size:10px}.tool-chip svg{display:none}}
